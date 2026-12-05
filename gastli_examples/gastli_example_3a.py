@@ -18,7 +18,7 @@ Teqpl = Teq_4**0.25
 # Core mass fraction
 CMF = 0.
 # Mass-radius curve output file
-file_out = open('data/Jupiter_MRrel_CMF0_logFeH_0.dat','w')
+file_out = open('data/Jupiter_MRrel_CMF0_logFeH_0.dat', 'w')
 file_out.write('  M_int[M_E]  M_tot[M_E]  x_core  ')
 file_out.write('T_surf[K]  R_bulk[R_J]  R_tot[R_J]  T_int[K]  Zenv  z_atm[R_J] ')
 file_out.write("\n")
