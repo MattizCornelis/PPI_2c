@@ -1,5 +1,4 @@
 from dataclasses import dataclass
-
 import numpy as np
 import gastli.Coupling as cpl
 import gastli.constants as cte
@@ -7,24 +6,25 @@ import matplotlib.pyplot as plt
 
 @dataclass
 class ExoplanetConstants():
-    m_exo = 317.83 * 1.08  # [m_earth]
-    CMF_exo = 0.149  # [-]
+    m = 317.83 * 1.08  # [m_earth]
+    CMF = 0.149  # [-]
     T_star = 3430  # [K]
     R_star = 695.7e3 * 0.394  # [km]
-    a_exo = 1.495978707e8 * 0.0199  # [km]
-    Tint_exo = 100.  # [K]
-    log_FeH_exo = -2.0  # [-]
-    log_CO_exo = 1.8  # [-]
-    CO_exo = 10 ** (log_CO_exo)  # [-]
+    a = 1.495978707e8 * 0.0199  # [km]
+    Tint = 100.  # [K]
+    log_FeH = -2.0  # [-]
+    log_CO = 1.8  # [-]
     r_j_e = 11.2  # [-]
-    Teq_exo: float  # [K]
+    CO: float  # [-]
+    Teq: float  # [K]
 
     def __init__(self):
-        self.Teq_exo = self.T_star * np.sqrt(self.R_star / (2 * self.a_exo))
+        self.Teq = self.T_star * np.sqrt(self.R_star / (2 * self.a))
+        self.CO = 10 ** (self.log_CO)
 
-def create_coupling(ExoplanetConstants):
-    exo_coupling.main(ExoplanetConstants.m_exo, ExoplanetConstants.CMF_exo, ExoplanetConstants.Teq_exo,
-                      ExoplanetConstants.Tint_exo, log_FeH=ExoplanetConstants.log_FeH_exo, CO=ExoplanetConstants.CO_exo)
+def create_coupling(exo_coupling, ExoplanetConstants):
+    exo_coupling.main(ExoplanetConstants.m, ExoplanetConstants.CMF, ExoplanetConstants.Teq,
+                      ExoplanetConstants.Tint, log_FeH=ExoplanetConstants.log_FeH, CO=ExoplanetConstants.CO)
 
     m_exo_out = exo_coupling.Mtot  # [m_earth]
 
@@ -42,7 +42,9 @@ def create_coupling(ExoplanetConstants):
 
     g = exo_coupling.myplanet.g # [m/s^2]
     P = exo_coupling.myplanet.P # [Pa]
+    P_core = P[0] # [Pa]
     T = exo_coupling.myplanet.T # [K]
+    T_core = T[0] # [K]
     rho = exo_coupling.myplanet.rho # [kg/m^3]
     entropy = exo_coupling.myplanet.entropy # [J/kg/K]
 
@@ -62,6 +64,8 @@ def create_coupling(ExoplanetConstants):
         "r_core": r_core,
         "r_atm_int": r_atm_int,
         "T_surf": T_surf,
+        "T_core": T_core,
+        "P_core": P_core,
         "g": g,
         "P": P,
         "T": T,
@@ -79,13 +83,13 @@ def create_coupling(ExoplanetConstants):
 def print_coupling(ExoplanetConstants, coup_exo):
 
     print("--- GASTLI Exoplanet Approximation Results ---")
-    print(f"Total Mass [M_earth]:                   {coup_exo["m_out"]:.4f}  (True: {ExoplanetConstants.m_exo})")
+    print(f"Total Mass [M_earth]:                   {coup_exo["m_out"]:.4f}  (True: {ExoplanetConstants.m})")
     print(f"Core Radius [R_earth]:                  {coup_exo["r_core"]:.4f}")
     print(f"Interior Atmosphere Radius [R_earth]:   {coup_exo["r_atm_int"]:.4f}")
     print(f"Exterior Atmosphere Radius [R_earth]:   {coup_exo["R_tot"]:.4f}")
     print(f"Surface Temperature [K]:                {coup_exo["T_surf"]:.1f}")
     print(f"Surface Gravity [m/s^2]:                {coup_exo["g_surf"]:.2f}")
-    print(f"Core Mass Fraction [%]:                 {ExoplanetConstants.CMF_exo*100:.4f} (True)")
+    print(f"Core Mass Fraction [%]:                 {ExoplanetConstants.CMF*100:.4f} (True)")
 
 def plot_int_prop(coup_exo, fig_dir):
 
@@ -199,7 +203,7 @@ if __name__ == "__main__":
 
     exo_const = ExoplanetConstants()
 
-    coup_exo = create_coupling(exo_const)
+    coup_exo = create_coupling(exo_coupling, exo_const)
     print_coupling(exo_const, coup_exo)
     plot_int_prop(coup_exo, fig_dir)
     show_struct(coup_exo, fig_dir)
