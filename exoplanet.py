@@ -12,12 +12,12 @@ class ExoplanetConstants():
     T_star = 3430  # [K]
     R_star = 695.7e3 * 0.394  # [km]
     a_exo = 1.495978707e8 * 0.0199  # [km]
-    Teq_exo: float  # [K]
     Tint_exo = 100.  # [K]
     log_FeH_exo = -2.0  # [-]
     log_CO_exo = 1.8  # [-]
     CO_exo = 10 ** (log_CO_exo)  # [-]
     r_j_e = 11.2  # [-]
+    Teq_exo: float  # [K]
 
     def __init__(self):
         self.Teq_exo = self.T_star * np.sqrt(self.R_star / (2 * self.a_exo))
