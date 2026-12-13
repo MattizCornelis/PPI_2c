@@ -19,7 +19,7 @@ Tint = 100. # Thorngren 2020
 
 jup_coupling.main(M_jup, CMF, Teq, Tint)
 
-r_j_e = 11.209 # fact sheet
+r_j_e = 11.2 # fact sheet
 
 R_bulk_rearth = jup_coupling.Rbulk_Rjup * r_j_e
 R_tot_rearth = jup_coupling.Rtot * r_j_e
