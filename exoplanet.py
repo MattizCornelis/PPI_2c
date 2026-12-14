@@ -12,7 +12,7 @@ class ExoplanetConstants():
     R_star = 695.7e3 * 0.394  # [km]
     a = 1.495978707e8 * 0.0199  # [km]
     Tint = 100.  # [K]
-    log_FeH = -2.0  # [-]
+    log_FeH = -1.9  # [-]
     log_CO = 1.8  # [-]
     r_j_e = 11.2  # [-]
     CO: float  # [-]
