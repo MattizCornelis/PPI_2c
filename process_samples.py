@@ -23,5 +23,5 @@ for i in range(samples.shape[0]):
         plt.plot(sample_numbers, samples[i, :, j] / scale, label=variable_names[j])
     plt.legend()
     plt.title(parameter_names[i])
-    plt.show()
     plt.savefig(f"{fig_dir}{parameter_names[i]}.png")
+    plt.show()
