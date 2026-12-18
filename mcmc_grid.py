@@ -9,16 +9,18 @@ def grid_construct(exo_const, data_dir):
     r_j = exo_const.r_j_e * cte.constants.r_e
 
     m_exo = exo_const.m
-    mass = np.arange(0.75 * m_exo, 1.25 * m_exo, 0.05 * m_exo)
+    mass = np.arange(0.75*m_exo,1.25*m_exo,0.05*m_exo)
 
     CMF_exo = exo_const.CMF
-    CMFs = np.arange(0.75 * CMF_exo, 1.25 * CMF_exo, 0.05 * CMF_exo)
+    CMFs = np.array([0.,0.05,0.1,0.15,0.2,0.25,0.3,0.4,0.5,0.6,0.8,0.99])
 
     log_FeH_exo = exo_const.log_FeH
-    log_FeHs = np.arange(log_FeH_exo - 0.2, log_FeH_exo, 0.02)
+    log_FeHs = np.array([-2.,-1.,0.,1.])
 
     Tint_exo = exo_const.Tint
-    Tint_array = np.arange(0.75 * Tint_exo, 1.25 * Tint_exo, 0.05 * Tint_exo)
+    Tint_array = np.array([50.,100.,200.,300.,349.])
+
+    co_mcmc = 10**(0.48)
 
     n_mrel = len(CMFs)*len(log_FeHs)*len(mass)
     counter = 0
