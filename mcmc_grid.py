@@ -9,7 +9,7 @@ def grid_construct(exo_const, data_dir):
     r_j = exo_const.r_j_e * cte.constants.r_e
 
     m_exo = exo_const.m
-    mass = np.arange(0.75*m_exo,1.25*m_exo,0.05*m_exo)
+    masses = np.arange(0.75*m_exo,1.25*m_exo,0.05*m_exo)
 
     CMF_exo = exo_const.CMF
     CMFs = np.array([0.,0.05,0.1,0.15,0.2,0.25,0.3,0.4,0.5,0.6,0.8,0.99])
@@ -20,13 +20,11 @@ def grid_construct(exo_const, data_dir):
     Tint_exo = exo_const.Tint
     Tint_array = np.array([50.,100.,200.,300.,349.])
 
-    co_mcmc = 10**(0.48)
-
-    n_mrel = len(CMFs)*len(log_FeHs)*len(mass)
+    n_mrel = len(CMFs)*len(log_FeHs)*len(masses)
     counter = 0
     for i_cmf, CMF in enumerate(CMFs):
         for i_FeH, logFeH in enumerate(log_FeHs):
-            for i_mass, M_P in enumerate(mass):
+            for i_mass, M_P in enumerate(masses):
                 counter = counter+1
                 # File with thermal evolution
                 file_name = data_dir + "thermal_sequence_CMF_" + "{:4.2f}".format(CMF) + "_logFeH_" + "{:4.2f}".format(logFeH) +\
