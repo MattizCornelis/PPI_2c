@@ -9,7 +9,7 @@ jup_coupling = cpl.coupling(
 )
 
 M_jup = 317.83 # fact sheet
-M_core_jup = np.mean(np.array([4.2, 0, 1.5, 10.0, 4.3, 5.8])) # Begenal 2004 (may need better source)
+M_core_jup = 6 # Fortney 2010
 CMF = M_core_jup / M_jup
 T_star = 5772 # fact sheet
 R_star = 695.7e3 # fact sheet
