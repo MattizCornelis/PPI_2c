@@ -100,7 +100,7 @@ def log_likelihood(theta, x, y, yerr):
        sigma_age = sigma_age_minus
     # Likelihood
     L = -0.5 * ( ((Mtot_mod - Mdata) / sigma_M) ** 2 + \
-              ((R_mod - Rdata) / sigma_R) ** 2+\
+              ((R_mod - Rdata) / sigma_R) ** 2 + \
               ((age_mod - age_planet) / sigma_age)**2 )
     return L
 # Example of use
