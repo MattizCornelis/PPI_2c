@@ -43,37 +43,37 @@ print(f"Core Mass Fraction [%]:                     {CMF*100:.4f}")
 xmax = r_j_e*jup_coupling.Rbulk_Rjup
 
 # Plot interior profiles
-fig = plt.figure(figsize=(6, 30))
+fig = plt.figure(figsize=(30, 6))
 # Panel 1: gravity
-ax = fig.add_subplot(5, 1, 1)
+ax = fig.add_subplot(1, 5, 1)
 plt.plot(jup_coupling.myplanet.r / cte.constants.r_e, jup_coupling.myplanet.g, '-', color='lime')
 plt.xlabel(r'Radius [$R_{\oplus}$]', fontsize=16)
 plt.ylabel(r'Gravity acceleration [$m/s^{2}$]', fontsize=16)
 plt.xlim(0, xmax)
 plt.ylim(0, 1.1 * np.nanmax(jup_coupling.myplanet.g))
 # Panel 2: pressure
-ax = fig.add_subplot(5, 1, 2)
+ax = fig.add_subplot(1, 5, 2)
 plt.plot(jup_coupling.myplanet.r / cte.constants.r_e, jup_coupling.myplanet.P / 1e9, '-', color='blue')
 plt.xlabel(r'Radius [$R_{\oplus}$]', fontsize=16)
 plt.ylabel('Pressure [GPa]', fontsize=16)
 plt.xlim(0, xmax)
 plt.ylim(0, 1.1 * np.amax(jup_coupling.myplanet.P / 1e9))
 # Panel 3: temperature
-ax = fig.add_subplot(5, 1, 3)
+ax = fig.add_subplot(1, 5, 3)
 plt.plot(jup_coupling.myplanet.r / cte.constants.r_e, jup_coupling.myplanet.T, '-', color='magenta')
 plt.xlabel(r'Radius [$R_{\oplus}$]', fontsize=16)
 plt.ylabel('Temperature [K]', fontsize=16)
 plt.xlim(0, xmax)
 plt.ylim(0, 1.1 * np.amax(jup_coupling.myplanet.T))
 # Panel 4: density
-ax = fig.add_subplot(5, 1, 4)
+ax = fig.add_subplot(1, 5, 4)
 plt.plot(jup_coupling.myplanet.r / cte.constants.r_e, jup_coupling.myplanet.rho, '-', color='red')
 plt.xlabel(r'Radius [$R_{\oplus}$]', fontsize=16)
 plt.ylabel(r'Density [$kg/m^{3}$]', fontsize=16)
 plt.xlim(0, xmax)
 plt.ylim(0, 1.1 * np.nanmax(jup_coupling.myplanet.rho))
 # Panel 5: entropy
-ax = fig.add_subplot(5, 1, 5)
+ax = fig.add_subplot(1, 5, 5)
 plt.plot(jup_coupling.myplanet.r / cte.constants.r_e, jup_coupling.myplanet.entropy/1e6, '-', color='black')
 plt.xlabel(r'Radius [$R_{\oplus}$]', fontsize=16)
 plt.ylabel(r'Entropy [MJ/kg/K]', fontsize=16)

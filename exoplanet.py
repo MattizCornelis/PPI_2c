@@ -95,37 +95,37 @@ def plot_int_prop(coup_exo, fig_dir):
 
     xmax = coup_exo["R_bulk"]
 
-    fig = plt.figure(figsize=(6, 30))
+    fig = plt.figure(figsize=(30, 6))
 
-    ax = fig.add_subplot(5, 1, 1)
+    ax = fig.add_subplot(1, 5, 1)
     plt.plot(coup_exo["r_grid"] / cte.constants.r_e, coup_exo["g"], '-', color='lime')
     plt.xlabel(r'Radius [$R_{\oplus}$]', fontsize=16)
     plt.ylabel(r'Gravity acceleration [$m/s^{2}$]', fontsize=16)
     plt.xlim(0, xmax)
     plt.ylim(0, 1.1 * np.nanmax(coup_exo["g"]))
 
-    ax = fig.add_subplot(5, 1, 2)
+    ax = fig.add_subplot(1, 5, 2)
     plt.plot(coup_exo["r_grid"] / cte.constants.r_e, coup_exo["P"] / 1e9, '-', color='blue')
     plt.xlabel(r'Radius [$R_{\oplus}$]', fontsize=16)
     plt.ylabel('Pressure [GPa]', fontsize=16)
     plt.xlim(0, xmax)
     plt.ylim(0, 1.1 * np.amax(coup_exo["P"] / 1e9))
 
-    ax = fig.add_subplot(5, 1, 3)
+    ax = fig.add_subplot(1, 5, 3)
     plt.plot(coup_exo["r_grid"] / cte.constants.r_e, coup_exo["T"], '-', color='magenta')
     plt.xlabel(r'Radius [$R_{\oplus}$]', fontsize=16)
     plt.ylabel('Temperature [K]', fontsize=16)
     plt.xlim(0, xmax)
     plt.ylim(0, 1.1 * np.amax(coup_exo["T"]))
 
-    ax = fig.add_subplot(5, 1, 4)
+    ax = fig.add_subplot(1, 5, 4)
     plt.plot(coup_exo["r_grid"] / cte.constants.r_e, coup_exo["rho"], '-', color='red')
     plt.xlabel(r'Radius [$R_{\oplus}$]', fontsize=16)
     plt.ylabel(r'Density [$kg/m^{3}$]', fontsize=16)
     plt.xlim(0, xmax)
     plt.ylim(0, 1.1 * np.nanmax(coup_exo["rho"]))
     # Panel 5: entropy
-    ax = fig.add_subplot(5, 1, 5)
+    ax = fig.add_subplot(1, 5, 5)
     plt.plot(coup_exo["r_grid"] / cte.constants.r_e, coup_exo["entropy"] / 1e6, '-', color='black')
     plt.xlabel(r'Radius [$R_{\oplus}$]', fontsize=16)
     plt.ylabel(r'Entropy [MJ/kg/K]', fontsize=16)

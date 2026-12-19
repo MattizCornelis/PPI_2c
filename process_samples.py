@@ -18,10 +18,11 @@ parameter_names = np.array(["m", "CMF", "Tint", "log_FeH", "log_CO", "Teq"])
 variable_names = np.array(["m_out", "r_core", "r_atm_int", "R_tot", "T_surf", "T_core", "P_core", "g_surf"])
 sample_numbers = np.arange(1, samples.shape[1] + 1, 1, dtype=int)
 for i in range(samples.shape[0]):
-    for j in range(samples.shape[2]):
+    fig, ax = plt.subplots()
+    for j in range(1, samples.shape[2]):
         scale = np.mean(samples[i, :, j])
-        plt.plot(sample_numbers, samples[i, :, j] / scale, label=variable_names[j])
-    plt.legend()
-    plt.title(parameter_names[i])
-    plt.savefig(f"{fig_dir}{parameter_names[i]}.png")
+        ax.plot(sample_numbers, samples[i, :, j] / scale, label=variable_names[j])
+    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.1), fancybox=True, ncol=5)
+    fig.tight_layout()
+    fig.savefig(f"{fig_dir}{parameter_names[i]}.png")
     plt.show()

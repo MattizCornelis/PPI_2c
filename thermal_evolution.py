@@ -13,7 +13,7 @@ M_P = exo_const.m     # Earth units
 # Equilibrium temperatures
 Teqpl = exo_const.Teq
 # Core mass fraction
-CMF = 0.1
+CMF = 0.05
 log_FeH = exo_const.log_FeH
 Tint_array = np.asarray([50.,60.,70.,80., 100., 110., 120., 130., 140., 160., 150., 160., 200., 240., 300., 349.])
 # Run sequence of interior models at different internal temperatures
