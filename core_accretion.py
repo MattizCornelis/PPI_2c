@@ -8,7 +8,7 @@ import gastli.Coupling as cpl
 @dataclass
 class ExoplanetConstants():
     m = 317.83 * 1.08  # [m_earth]
-    CM = 25 # [m_earth]
+    CM = 25 # [m_earth] (Bitsch 2018)
     T_star = 3430  # [K]
     R_star = 695.7e3 * 0.394  # [km]
     a = 1.495978707e8 * 0.0199  # [km]
