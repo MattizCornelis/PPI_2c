@@ -15,7 +15,7 @@ if save_csv:
     df.to_csv(f"{data_dir}samples.csv")
 
 parameter_names = np.array(["m", "CMF", "Tint", "log_FeH", "log_CO", "Teq"])
-variable_names = np.array(["m_out", "r_core", "r_atm_int", "R_tot", "T_surf", "T_core", "P_core", "g_surf"])
+variable_names = np.array(["m_out", "r_core", "r_bulk", "r_tot", "T_surf", "T_core", "P_core", "g_surf"])
 sample_numbers = np.arange(1, samples.shape[1] + 1, 1, dtype=int)
 for i in range(samples.shape[0]):
     fig, ax = plt.subplots()
