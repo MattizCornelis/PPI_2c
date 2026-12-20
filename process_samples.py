@@ -20,8 +20,9 @@ sample_numbers = np.arange(1, samples.shape[1] + 1, 1, dtype=int)
 for i in range(samples.shape[0]):
     fig, ax = plt.subplots()
     for j in range(1, samples.shape[2]):
-        scale = np.mean(samples[i, :, j])
-        ax.plot(sample_numbers, samples[i, :, j] / scale, label=variable_names[j])
+        if j != samples.shape[2] - 3 and j != samples.shape[2] - 2:
+            scale = np.mean(samples[i, :, j])
+            ax.plot(sample_numbers, samples[i, :, j] / scale, label=variable_names[j])
     ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.1), fancybox=True, ncol=5)
     fig.tight_layout()
     fig.savefig(f"{fig_dir}{parameter_names[i]}.png")

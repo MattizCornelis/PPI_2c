@@ -3,7 +3,7 @@ import numpy as np
 import gastli.Coupling as cpl
 import gastli.constants as cte
 import matplotlib.pyplot as plt
-import exoplanet as exo
+import exoplanet_in_grid as exo
 import os
 
 @dataclass
@@ -42,9 +42,9 @@ def sensitivity(baseline, nsamples, varis):
     ms = np.linspace(0.8 * baseline[0], 1.2 * baseline[0], nsamples)
     CMFs = np.linspace(0.8 * baseline[1], 1.2 * baseline[1], nsamples)
     Tints = np.linspace(0.8 * baseline[2], 1.2 * baseline[2], nsamples)
-    log_FeHs = np.linspace(baseline[3] - 0.2, baseline[3], nsamples)
-    log_COs = np.linspace(baseline[4] - 0.2, baseline[4], nsamples)
-    Teqs = np.linspace(0.9 * baseline[5], 1.2 * baseline[5], nsamples)
+    log_FeHs = np.linspace(baseline[3] + np.log10(0.8), baseline[3] + np.log10(1.2), nsamples)
+    log_COs = np.linspace(baseline[4] + np.log10(0.8), baseline[4] + np.log10(1.2), nsamples)
+    Teqs = np.linspace(0.8 * baseline[5], 1.2 * baseline[5], nsamples)
 
     nodes = np.array([ms, CMFs, Tints, log_FeHs, log_COs, Teqs])
     samples = np.full((baseline.shape[0], nsamples, varis.shape[0]), np.nan)
@@ -72,14 +72,16 @@ if __name__ == "__main__":
     fig_dir = "figures/sensitivity/"
     data_dir = "data/sensitivity/"
 
-    m_base = 317.83 * 1.08  # [m_earth]
-    CMF_base = 0.149  # [-]
-    T_star_base = 3430  # [K]
-    R_star_base = 695.7e3 * 0.394  # [km]
-    a_base = 1.495978707e8 * 0.0199  # [km]
-    Tint_base = 100.  # [K]
-    log_FeH_base = -2.0  # [-]
-    log_CO_base = 1.8  # [-]
+    exo_base = exo.ExoplanetConstants()
+
+    m_base = exo_base.m
+    CMF_base = exo_base.CMF
+    T_star_base = exo_base.T_star
+    R_star_base = exo_base.R_star
+    a_base = exo_base.a
+    Tint_base = exo_base.Tint
+    log_FeH_base = exo_base.log_FeH
+    log_CO_base = exo_base.log_CO
     Teq_base = T_star_base * np.sqrt(R_star_base / (2 * a_base))
 
     baseline = np.array([m_base, CMF_base, Tint_base, log_FeH_base, log_CO_base, Teq_base])
