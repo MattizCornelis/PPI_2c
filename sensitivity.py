@@ -42,8 +42,10 @@ def sensitivity(baseline, nsamples, varis):
     ms = np.linspace(0.8 * baseline[0], 1.2 * baseline[0], nsamples)
     CMFs = np.linspace(0.8 * baseline[1], 1.2 * baseline[1], nsamples)
     Tints = np.linspace(0.8 * baseline[2], 1.2 * baseline[2], nsamples)
-    log_FeHs = np.linspace(baseline[3] + np.log10(0.8), baseline[3] + np.log10(1.2), nsamples)
-    log_COs = np.linspace(baseline[4] + np.log10(0.8), baseline[4] + np.log10(1.2), nsamples)
+    FeHs = 10**(baseline[3]) * np.linspace(0.8, 1.2, nsamples)
+    log_FeHs = np.log10(FeHs)
+    COs = 10**(baseline[4]) * np.linspace(0.8, 1.2, nsamples)
+    log_COs = np.log10(COs)
     Teqs = np.linspace(0.8 * baseline[5], 1.2 * baseline[5], nsamples)
 
     nodes = np.array([ms, CMFs, Tints, log_FeHs, log_COs, Teqs])
