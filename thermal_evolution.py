@@ -1,11 +1,30 @@
 import gastli.Thermal_evolution as therm
 import numpy as np
 import exoplanet as exo
+from dataclasses import dataclass
 
-exo_const = exo.ExoplanetConstants()
 data_dir = "data/thermal_evo/"
 fig_dir = "figures/thermal_evo/"
 
+@dataclass
+class ExoplanetConstants():
+    m = 317.83 * 1.08  # [m_earth]
+    CMF = 1.e-1  # [-]
+    T_star = 3430  # [K]
+    R_star = 695.7e3 * 0.394  # [km]
+    a = 1.495978707e8 * 0.0199  # [km]
+    Tint = 194.62  # [K]
+    log_FeH = -0.55  # [-]
+    log_CO = np.log10(0.55) # [-]
+    r_j_e = 11.2  # [-]
+    CO: float  # [-]
+    Teq: float  # [K]
+
+    def __init__(self):
+        self.Teq = self.T_star * np.sqrt(self.R_star / (2 * self.a))
+        self.CO = 10 ** (self.log_CO)
+
+exo_const = ExoplanetConstants()
 # Create thermal evolution class object
 my_therm_obj = therm.thermal_evolution()
 # Input for interior

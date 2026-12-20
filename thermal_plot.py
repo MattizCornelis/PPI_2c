@@ -29,7 +29,7 @@ fig = plt.figure(figsize=(6, 6))
 ax = fig.add_subplot(1, 1, 1)
 plt.plot(my_therm_obj.t_Gyr, my_therm_obj.Rtot_solution, '-', color='springgreen', linewidth=4.) #,label="CMF = 0.9")
 plt.plot(my_therm_obj.age_points, my_therm_obj.Rtot_TE, 'o', color='springgreen', markeredgecolor='k')
-plt.text(7.3,12.,"CMF = 0.05")
+plt.text(7.3,12.,"CMF = 0.1")
 # HAT-P-26 b radius and age data
 yerr = np.zeros((2,1))
 yerr[0,0] = 0.03 * exo_const.r_j_e
