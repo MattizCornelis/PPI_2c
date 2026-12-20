@@ -5,7 +5,7 @@ import corner
 # Read samples file
 data_dir = "data/mcmc/"
 fig_dir = "figures/mcmc/"
-data = pd.read_csv(f'{data_dir}/samples.dat', sep=r'\s+')
+data = pd.read_csv(f'{data_dir}/samples_150k.dat', sep=r'\s+')
 CMF = data['CMF']
 log_FeH = data['logFeH']
 M = data['Mtot[M_J]']
@@ -35,6 +35,5 @@ figure = corner.corner(flat_samples, labels=[r"CMF", r"log(Fe/H)", r"M [$M_{Jup}
                                           r"R [$R_{Jup}$]", "$Z_{env}$", r"$Z_{planet}$", r"Age [Gyr]",\
                                           r"$T_{int}$ [K] "],
                     quantiles=[0.16, 0.5, 0.84],\
-                    truths=[np.nan,np.nan,0.74,0.98,np.nan,np.nan,7.5,np.nan],\
                     show_titles=True, title_kwargs={"fontsize": 14},label_kwargs={"fontsize": 16})
-figure.savefig(f'{fig_dir}corner_plot.pdf',bbox_inches='tight',format='pdf', dpi=1000)
+figure.savefig(f'{fig_dir}corner_plot_150k.pdf',bbox_inches='tight',format='pdf', dpi=1000)
